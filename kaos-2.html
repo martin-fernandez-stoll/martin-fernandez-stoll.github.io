@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KAOS-2 | Martin Fernandez-Stoll</title>
-<meta name="description" content="Design, build and redesign of the KAOS-2 balloon-mission enclosure.">
+<meta name="description" content="Design, build and redesign of the KAOS-2 balloon-mission enclosure, and the printed 2 m antenna mount.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;550;650;700&display=swap" rel="stylesheet">
@@ -23,10 +23,10 @@
   <p class="eyebrow">Project 02 · Knights Satellite Club</p>
   <h1>KAOS-2</h1>
   <p class="lede" style="margin-top:1rem">Designing, building and now reworking a 4U CubeSat-format enclosure for a high-altitude balloon mission.</p>
-  <dl class="facts"><div><dt>Role</dt><dd>Mechanical Team Lead</dd></div><div><dt>Dates</dt><dd>Jun 2026 – present</dd></div><div><dt>Format</dt><dd>4U, balloon-borne</dd></div><div><dt>Status</dt><dd>Redesign in CAD · launch targeted Feb 2027</dd></div></dl>
+  <dl class="facts"><div><dt>Role</dt><dd>Mechanical Team Lead</dd></div><div><dt>Dates</dt><dd>Jun 2026 – present</dd></div><div><dt>Format</dt><dd>4U, balloon-borne</dd></div><div><dt>Status</dt><dd>Antenna mount printed · enclosure redesign in CAD · launch targeted Feb 2027</dd></div></dl>
   <ul class="toc">
     <li><a href="#role">My role</a></li><li><a href="#design">Design choices</a></li>
-    <li><a href="#build">Build</a></li><li><a href="#redesign">Review and redesign</a></li><li><a href="#status">Status</a></li>
+    <li><a href="#build">Build</a></li><li><a href="#redesign">Review and redesign</a></li><li><a href="#mount">Antenna mount</a></li><li><a href="#status">Status</a></li>
   </ul>
 </section>
 
@@ -37,6 +37,7 @@
 <p>I lead the KAOS-2 mechanical team. I designed the enclosure's interlocking walls, the top and bottom panels, the speaker housing and attachment, the vent features, the mounts for the APRS radio and boards, and the bottom antenna housing. I assembled the enclosure and supervised the insulation installation.</p>
 <p>The enclosure holds three PCBs, two cameras, a GPS receiver and custom antenna hardware. Other team members handle the electronics and radio design and testing.</p>
 <p>I'm now leading the enclosure redesign in CAD, the fifth design iteration after three early prototypes and the built original. I'm also building the structure of the cooler-based thermal test chamber while teammates build its electronics.</p>
+<p>The first redesign part to reach hardware is the mount for the 2 m APRS antenna, which I modeled and 3D-printed myself.</p>
 
 <h2 id="design">Design choices</h2>
 <p>The previous mission, KAOS-1, reported RF interference. That drove two choices in the KAOS-2 enclosure:</p>
@@ -73,16 +74,31 @@
   <li><strong>Snap-in PCB mounting.</strong> Boards click into place and pull back out, much like RAM clicks into a PC, so they can be swapped without taking the box apart.</li>
   <li><strong>Room for a research payload.</strong> The internal layout is packed to free up space for a thermal-fluid experiment from UCF's ASTRA Lab, which I'm responsible for fitting into the housing.</li>
 </ul>
-<p>The redesign is still in CAD. Nothing has been cut or built, so these are design changes rather than proven fixes.</p>
+<p>The enclosure redesign is still in CAD. Apart from the antenna mount below, nothing has been cut or built, so these are design changes rather than proven fixes.</p>
 </div>
 
 <div class="grid-2"><figure><img src="assets/img/kaos-redesign-iso.jpg" alt="CAD of the replacement KAOS-2 enclosure: a plywood box with tab-and-slot interlocking panels and a round port on the front face" class="contain" loading="lazy"><figcaption>Replacement enclosure CAD, in progress.</figcaption></figure><figure><img src="assets/img/kaos-redesign-layout.jpg" alt="Top-down CAD of the replacement enclosure interior showing a flight computer board, camera, battery pack and three purple card-guide slots for snap-in PCBs" class="contain" loading="lazy"><figcaption>Interior layout: snap-in PCB rack (purple card guides) and component mounts, packed to leave space for the research payload.</figcaption></figure></div>
+
+<div class="prose">
+<h2 id="mount">Antenna mount: first redesign part in hand</h2>
+<p>The new APRS radio uses an inverted ground-plane antenna under the enclosure: a whip hanging straight down and four flat radial wires pointing at the centers of the box's faces. The RF team set the antenna geometry. My job was to turn it into a part that holds everything together under the bottom plate, and then make it.</p>
+<ul class="clean">
+  <li><strong>One-piece hub and flange.</strong> The flange bolts up to the bottom plate with four M3 screws into heat-set inserts, with a center hole for the coax.</li>
+  <li><strong>Four radial fins.</strong> Each fin carries one radial wire through a bore, held by a side set screw. The fins run the full height of the hub with a 45° top edge, so they print flange-down without supports and are rooted along the hub instead of hanging off it.</li>
+  <li><strong>SO-239 connector pocket.</strong> The connector seats in the hub's bottom face, turned 45° so its four screw holes line up with the radials. A small recess holds the solder lug for the coax shield.</li>
+</ul>
+<p>I modeled the mount and printed it myself. The radials, whip and connector haven't been assembled or tuned on it yet.</p>
+</div>
+
+<div class="grid-2"><figure><img src="assets/img/kaos-mount-printed.jpg" alt="The printed grey antenna mount on a desk: square flange with five holes on top, a cylindrical hub and four fins below" loading="lazy"><figcaption>The printed mount.</figcaption></figure><figure><img src="assets/img/kaos-mount-installed.jpg" alt="CAD of the replacement enclosure seen from below, with the antenna mount bolted to the centre of the bottom plate" class="contain" loading="lazy"><figcaption>The mount on the replacement enclosure's bottom plate (CAD, enclosure walls in progress).</figcaption></figure></div>
+<div class="grid-2"><figure><img src="assets/img/kaos-mount-cad-top.jpg" alt="CAD of the mount from above: square flange with four corner screw holes and a center coax hole" class="contain" loading="lazy"><figcaption>Flange side: four M3 mounting holes and the coax pass-through.</figcaption></figure><figure><img src="assets/img/kaos-mount-cad-bottom.jpg" alt="CAD of the mount from below: hub face with the SO-239 pocket, four screw holes, the shield-lug recess and four fins with wire bores and set-screw holes" class="contain" loading="lazy"><figcaption>Hub face: SO-239 pocket, shield-lug recess, and fins with wire bores and set-screw holes.</figcaption></figure></div>
 
 <div class="prose">
 
 <h2 id="status">Status</h2>
 <ul class="clean">
   <li>Original enclosure fully built.</li>
+  <li>2 m antenna mount modeled and printed. Antenna assembly and tuning come next.</li>
   <li>Thermal test chamber under construction. The original enclosure will be the test article to find how much insulation is needed. Testing has not run yet.</li>
   <li>Replacement enclosure in CAD: snap-in PCB rack and module mounts laid out, with space set aside for the ASTRA Lab payload. Thermal test results will set the final box design.</li>
   <li>Launch targeted for February 2027. KAOS-2 has not flown yet.</li>
